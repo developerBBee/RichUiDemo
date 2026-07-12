@@ -117,7 +117,7 @@ fun InputFieldSamplesScreen(onBack: () -> Unit) {
             item { GroupHeader("入力制限のバリエーション") }
 
             item {
-                DemoSectionLabel(title = "文字数制限", description = "最大文字数を超える入力を拒否 · 残り文字数を表示")
+                DemoSectionLabel(title = "文字数制限", description = "最大文字数を超える入力を拒否 · 入力済み文字数を表示")
                 MaxLengthInputField(modifier = Modifier.fillMaxWidth())
             }
             item {
@@ -493,6 +493,7 @@ private fun AddressHistorySuggestionField(modifier: Modifier = Modifier) {
 
     fun commit() {
         val entry = text.trim()
+        text = entry
         if (entry.isNotEmpty() && entry !in history) {
             history.add(0, entry)
         }

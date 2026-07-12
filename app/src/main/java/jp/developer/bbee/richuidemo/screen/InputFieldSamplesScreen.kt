@@ -191,10 +191,11 @@ private fun NumberInputField(modifier: Modifier = Modifier) {
 
 @Composable
 private fun AsciiInputField(modifier: Modifier = Modifier) {
+    val allowedPattern = remember { Regex("^[A-Za-z0-9_]*$") }
     var text by remember { mutableStateOf("") }
     OutlinedTextField(
         value = text,
-        onValueChange = { text = it },
+        onValueChange = { candidate -> if (allowedPattern.matches(candidate)) text = candidate },
         label = { Text("ユーザーID（半角英数字）") },
         placeholder = { Text("taro_1990") },
         keyboardOptions = KeyboardOptions(

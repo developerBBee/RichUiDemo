@@ -47,3 +47,6 @@ data object SimpleVideoPlayerRoute : NavKey
 
 @Serializable
 data object BulletHellRoute : NavKey
+
+@Serializable
+data object InputFieldSamplesRoute : NavKey

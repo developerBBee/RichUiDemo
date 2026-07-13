@@ -53,6 +53,7 @@ fun HomeScreen(
     onNavigateToVideoPlayer: () -> Unit,
     onNavigateToSimpleVideoPlayer: () -> Unit,
     onNavigateToBulletHell: () -> Unit,
+    onNavigateToInputFieldSamples: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -624,6 +625,46 @@ fun HomeScreen(
                     ) {
                         Text(
                             text = "▶  📺  🎮",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                        Text(
+                            text = "Tap to explore  →",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                }
+            }
+
+            item {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+
+            item {
+                DemoSectionCard(
+                    title = "Input Field Samples",
+                    description = "IME種別 · 文字数/行数/正規表現制限 · アイコン · 入力候補",
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onNavigateToInputFieldSamples,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(96.dp)
+                            .padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = "🔤  📮  🔒  📍",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                         )

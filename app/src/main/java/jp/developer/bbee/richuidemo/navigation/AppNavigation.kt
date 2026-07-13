@@ -37,6 +37,7 @@ import jp.developer.bbee.richuidemo.screen.DragDropListScreen
 import jp.developer.bbee.richuidemo.screen.HideNavOnScrollScreen
 import jp.developer.bbee.richuidemo.screen.HomeScreen
 import jp.developer.bbee.richuidemo.screen.HorizontalScrollCardsScreen
+import jp.developer.bbee.richuidemo.screen.InputFieldSamplesScreen
 import jp.developer.bbee.richuidemo.screen.PictureInPictureScreen
 import jp.developer.bbee.richuidemo.screen.PipContent
 import jp.developer.bbee.richuidemo.screen.PipOverlay
@@ -97,6 +98,7 @@ fun AppNavigation() {
                             onNavigateToVideoPlayer = { backStack.add(VideoPlayerRoute) },
                             onNavigateToSimpleVideoPlayer = { backStack.add(SimpleVideoPlayerRoute) },
                             onNavigateToBulletHell = { backStack.add(BulletHellRoute) },
+                            onNavigateToInputFieldSamples = { backStack.add(InputFieldSamplesRoute) },
                         )
                     }
 
@@ -194,6 +196,10 @@ fun AppNavigation() {
 
                     entry<BulletHellRoute>(metadata = horizontalSlideMetadata) {
                         BulletHellScreen(onBack = { backStack.removeLastOrNull() })
+                    }
+
+                    entry<InputFieldSamplesRoute>(metadata = horizontalSlideMetadata) {
+                        InputFieldSamplesScreen(onBack = { backStack.removeLastOrNull() })
                     }
                 },
             )
